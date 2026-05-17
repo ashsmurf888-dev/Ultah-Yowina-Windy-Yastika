@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy Birthday Sayangg 💙</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(#a8d8ff, #ffffff);
+      overflow: hidden;
+    }
+
+    /* PAGE SYSTEM */
+    .page {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .active {
+      display: flex;
+      animation: fadeIn 1s ease;
+    }
+
+    /* ANGKA 18 */
+    .bg-number {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 150px;
+      font-weight: bold;
+      color: transparent;
+      -webkit-text-stroke: 3px #0077ff;
+      opacity: 0.2;
+      pointer-events: none;
+
+      animation: glow 2s infinite alternate, float 4s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #0077ff; }
+      to { text-shadow: 0 0 20px #0077ff; }
+    }
+
+    /* CARD */
+    .card {
+      background: white;
+      padding: 20px;
+      width: 320px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      animation: float 3s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #0077ff;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #0077ff;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #005fcc;
+      transform: scale(1.1);
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* LOVE LETTER PAGE */
+    .letter {
+      max-width: 500px;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+    }
+
+    /* FLOWER */
+    .flower {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) translateX(0); }
+      100% { transform: translateY(100vh) translateX(50px); }
+    }
+
+    /* LOVE EFFECT */
+    .heart {
+      position: fixed;
+      font-size: 20px;
+      animation: floatUp 2s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-100px) scale(1.5); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ANGKA 18 -->
+  <div class="bg-number">18</div>
+
+  <!-- PAGE 1 -->
+  <div id="page1" class="page active">
+    <div class="card">
+      <h1>Happy Birthday 💙</h1>
+      <p>🥳🥳🥳🥳🥳🥳🥳🥳</p>
+      <p>Aku sayang kamu:></p>
+
+      <button onclick="showMessage()">Klik Ini 💙</button>
+      <p id="msg"></p>
+
+      <button onclick="nextPage()">Next ➡️</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div id="page2" class="page">
+    <div class="letter">
+      <h1>Untuk Kamu 💙</h1>
+      <p>
+        Selamat ulang tahun yaa sayangku 💙<br><br>
+
+        Hari ini bukan cuma tentang bertambahnya umur kamu,
+        tapi tentang betapa bersyukurnya aku karena kamu ada di hidup aku 🥺<br><br>
+
+        Kamu itu bukan cuma orang spesial buat aku,
+        tapi juga tempat aku pulang, tempat aku cerita, dan tempat aku merasa tenang 🤍<br><br>
+
+        Di umur kamu yang sekarang, aku harap semua yang kamu impikan
+        bisa pelan-pelan terwujud satu per satu 💫<br><br>
+
+        Kalau dunia lagi jahat sama kamu, inget ya…
+        aku selalu ada di sini buat kamu 💖<br><br>
+
+        Terima kasih udah bertahan sejauh ini,
+        terima kasih udah jadi kamu yang sekarang 🤍<br><br>
+
+        Aku sayang kamu, hari ini, besok, dan seterusnya 💙
+      </p>
+
+      <button onclick="backPage()">⬅️ Balik</button>
+    </div>
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById("msg").innerHTML =
+      "Makasih yaa udah hadir di hidup aku 💙<br>Aku sayang kamu 🥺";
+    }
+
+    function nextPage() {
+      document.getElementById("page1").classList.remove("active");
+      document.getElementById("page2").classList.add("active");
+    }
+
+    function backPage() {
+      document.getElementById("page2").classList.remove("active");
+      document.getElementById("page1").classList.add("active");
+    }
+
+    // LOVE CLICK EFFECT
+    const hearts = ["💙","🤍","💖"];
+
+    document.addEventListener("click", function(e) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left = e.clientX + "px";
+      heart.style.top = e.clientY + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 2000);
+    });
+
+    // FLOWER FALL
+    setInterval(() => {
+      const flower = document.createElement("div");
+      flower.className = "flower";
+      flower.innerHTML = "🌸";
+
+      flower.style.left = Math.random() * window.innerWidth + "px";
+      flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+      document.body.appendChild(flower);
+
+      setTimeout(() => flower.remove(), 8000);
+    }, 500);
+  </script>
+
+</body>
+</html>
